@@ -42,7 +42,10 @@ jobs:
         if: matrix.compiler == 'gcc'
         run: |
           sudo apt-get update
-          sudo apt-get install -y "g++-${GCC_VERSION}"
+          sudo apt-get install -y "gcc-${GCC_VERSION}" "g++-${GCC_VERSION}"
+          # CC too: vcpkg builds C ports (e.g. glfw3) with it, so dependencies use
+          # the same toolchain as Astali.
+          echo "CC=gcc-${GCC_VERSION}" >> "$GITHUB_ENV"
           echo "CXX=g++-${GCC_VERSION}" >> "$GITHUB_ENV"
 
       - name: Install Clang
@@ -52,6 +55,7 @@ jobs:
           chmod +x llvm.sh
           sudo ./llvm.sh "${LLVM_VERSION}"
           rm llvm.sh
+          echo "CC=clang-${LLVM_VERSION}" >> "$GITHUB_ENV"
           echo "CXX=clang++-${LLVM_VERSION}" >> "$GITHUB_ENV"
 
       # X11/Wayland headers that the vcpkg glfw3 port needs to build on Linux.
@@ -64,12 +68,13 @@ jobs:
 
       # Built packages are cached by vcpkg's own ABI hash, so a stale key only means
       # some ports get rebuilt; restore-keys picks up the closest previous cache.
+      # The key includes the compiler because each one builds its own binaries.
       - name: Restore vcpkg binary cache
         uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/vcpkg-binary-cache
-          key: vcpkg-${{ matrix.os }}-${{ hashFiles('vcpkg.json') }}
-          restore-keys: vcpkg-${{ matrix.os }}-
+          key: vcpkg-${{ matrix.os }}-${{ matrix.compiler }}-${{ hashFiles('vcpkg.json') }}
+          restore-keys: vcpkg-${{ matrix.os }}-${{ matrix.compiler }}-
 
       # Full clone (not shallow): manifest mode resolves `builtin-baseline` from the
       # vcpkg repository's git history.
