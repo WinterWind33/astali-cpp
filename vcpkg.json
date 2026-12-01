@@ -27,5 +27,6 @@
       "platform": "linux"
     }
   ],
-  "name": "tca-engine"
+  "name": "astali",
+  "version": "1.0.0"
 }
