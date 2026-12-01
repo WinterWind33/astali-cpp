@@ -58,13 +58,15 @@ jobs:
           echo "CC=clang-${LLVM_VERSION}" >> "$GITHUB_ENV"
           echo "CXX=clang++-${LLVM_VERSION}" >> "$GITHUB_ENV"
 
-      # X11/Wayland headers that the vcpkg glfw3 port needs to build on Linux.
+      # X11/Wayland headers that the vcpkg glfw3 port needs to build on Linux, plus
+      # autotools for its autoconf-based X dependencies (e.g. pthread-stubs).
       - name: Install vcpkg system dependencies
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y pkg-config xorg-dev libxinerama-dev libxcursor-dev \
-            libglu1-mesa-dev libwayland-dev libxkbcommon-dev wayland-protocols
+            libglu1-mesa-dev libwayland-dev libxkbcommon-dev wayland-protocols \
+            autoconf autoconf-archive automake libtool
 
       # Built packages are cached by vcpkg's own ABI hash, so a stale key only means
       # some ports get rebuilt; restore-keys picks up the closest previous cache.
