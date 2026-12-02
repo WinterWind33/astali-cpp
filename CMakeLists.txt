@@ -1,6 +1,6 @@
 # Copyright (c) 2026 Andrea Ballestrazzi
 # SPDX-License-Identifier: MIT
-cmake_minimum_required(VERSION 3.24)
+cmake_minimum_required(VERSION 3.25)
 
 project(Astali
   VERSION 1.0.0
