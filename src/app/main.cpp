@@ -1,15 +1,32 @@
 // Copyright (c) 2026 Andrea Ballestrazzi
 // SPDX-License-Identifier: MIT
 
+// Engine
+#include <memory>
+#include <rendering/colors.hpp>
+#include <rendering/theming/theme-factories.hpp>
 #ifdef _WIN32
-// TODO: Temporary until the engine is in
-#include <Windows.h>
-#include <minwindef.h>
+#include <platform/win32/windows.hpp>
 #endif // _WIN32
+
+#include <application/application.hpp>
 
 namespace astali {
 
 int common_main() noexcept {
+    namespace ea = tca::engine::application;
+    namespace theming = tca::engine::theming;
+    namespace rendering = tca::engine::rendering;
+
+    // Let's create an engine app instance with the main Astali color theme.
+    auto applicationInstance = ea::application_factory::create_minimal_graphics_application();
+    applicationInstance->set_app_name("Astali cpp");
+    applicationInstance->set_company_name("WinterWind33");
+    applicationInstance->set_theme(theming::theme_from_accent_color(rendering::rgb(139, 124, 246)));
+    applicationInstance->set_logic(std::make_unique<ea::application_logic_base>());
+
+    applicationInstance->run();
+
     return 0;
 }
 
