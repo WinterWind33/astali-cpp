@@ -22,6 +22,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # === Directories ===
 set(ASTALI_SRC_REL_FOLDER src)
 set(ASTALI_TESTS_REL_FOLDER tests)
+set(ASTALI_THIRD_PARTY_REL_FOLDER third-party)
 set(ASTALI_BIN_ABS_FOLDER ${PROJECT_SOURCE_DIR}/bin)
 set(ASTALI_LIB_ABS_FOLDER ${PROJECT_SOURCE_DIR}/lib)
 # ===================
@@ -45,6 +46,9 @@ endif()
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(AstaliWarnings)
 # ================
+
+# Third party and core dependencies
+add_subdirectory(${ASTALI_THIRD_PARTY_REL_FOLDER})
 
 add_subdirectory(${ASTALI_SRC_REL_FOLDER})
 
