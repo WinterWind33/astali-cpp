@@ -28,15 +28,15 @@ constexpr std::string_view ASTALI_APP_WINDOW_TITLE{"Astali"};
 
 // Retrieves the window title, whether the app is a pre-release version or not (if it's a
 // pre-release, the title has the version along side the app name).
-std::string get_window_title() noexcept {
+std::string get_window_title() {
     if constexpr (ASTALI_VERSION.prerelease_data().has_value()) {
         // Means the application is a pre-release build. In this case, we
         // add the version directly in the app title.
         return std::format("{} - v{}", ASTALI_APP_WINDOW_TITLE, verso::to_string(ASTALI_VERSION));
+    } else {
+        // Otherwise, only return the app name (stable build).
+        return std::string{ASTALI_APP_WINDOW_TITLE};
     }
-
-    // Otherwise, only return the app name (stable build).
-    return std::string{ASTALI_APP_WINDOW_TITLE};
 }
 } // namespace
 
