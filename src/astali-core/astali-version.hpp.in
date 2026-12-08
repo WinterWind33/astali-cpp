@@ -1,0 +1,39 @@
+// Copyright (c) 2026 Andrea Ballestrazzi
+// SPDX-License-Identifier: MIT
+#pragma once
+
+// C++ STL
+#include <optional>
+
+// Third-party
+#include <verso/verso.hpp>
+
+namespace astali {
+
+namespace details {
+// Compile-time utility to check whether the build is pre-release or a stable one.
+consteval std::optional<verso::constant_version::prerelease_string_t> get_pre_release() noexcept {
+    // clang-format off
+    constexpr verso::constant_version::prerelease_string_t pre_release_str{"@ASTALI_VERSION_PRERELEASE@"};
+    if constexpr (!pre_release_str.empty()) {
+        return pre_release_str;
+        // clang-format on
+    } else {
+        return std::nullopt;
+    }
+}
+} // namespace details
+
+/**
+ * @brief The version of Astali.
+ */
+inline constexpr verso::constant_version ASTALI_VERSION {
+    // clang-format off
+    @PROJECT_VERSION_MAJOR@,
+    @PROJECT_VERSION_MINOR@,
+    @PROJECT_VERSION_PATCH@,
+    details::get_pre_release(),
+    // clang-format on
+};
+
+} // namespace astali
