@@ -23,10 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         build-type: [Debug, Release]
-        compiler: [msvc, clang-cl, gcc, clang, apple-clang]
-        # macOS runners are scarce and jobs sit in the queue, so only build Release there.
-        exclude:
-          - { compiler: apple-clang, build-type: Debug }
+        compiler: [msvc, clang-cl, gcc, clang]
         # Each entry below adds runner details to every job with that compiler.
         # Linux is pinned (not ubuntu-latest) so the toolchain doesn't change under us.
         # clang-cl ships with Visual Studio on the runner; -T ClangCL selects it.
@@ -35,10 +32,9 @@ jobs:
           - { compiler: clang-cl, os: windows-latest, os-name: Windows, cmake-args: "-T ClangCL" }
           - { compiler: gcc, os: ubuntu-26.04, os-name: Linux }
           - { compiler: clang, os: ubuntu-26.04, os-name: Linux }
-          - { compiler: apple-clang, os: macos-latest, os-name: macOS }
     env:
       BUILD_DIR: build
-    steps:
+    steps: &build-steps
       - uses: actions/checkout@v7
 
       - name: Install GCC
@@ -115,3 +111,18 @@ jobs:
       - name: Build
         shell: bash
         run: cmake --build "${BUILD_DIR}" --config ${{ matrix.build-type }} --parallel
+
+  # macOS runners are scarce and jobs sit in the queue, so only build there on main,
+  # and only in Release.
+  build-and-test-macos:
+    name: macOS apple-clang (Release)
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        # A single entry, because the shared steps read these values from the matrix.
+        include:
+          - { compiler: apple-clang, os: macos-latest, build-type: Release }
+    env:
+      BUILD_DIR: build
+    steps: *build-steps
