@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 
+// C++ STL
+#include <optional>
+
 // Third-party
 #include <verso/verso.hpp>
 
@@ -24,7 +27,7 @@ consteval std::optional<verso::constant_version::prerelease_string_t> get_pre_re
 /**
  * @brief The version of Astali.
  */
-constexpr verso::constant_version ASTALI_VERSION {
+inline constexpr verso::constant_version ASTALI_VERSION {
     // clang-format off
     @PROJECT_VERSION_MAJOR@,
     @PROJECT_VERSION_MINOR@,

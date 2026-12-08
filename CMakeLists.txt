@@ -9,7 +9,7 @@ project(Astali
 )
 
 # Note: Change this to be empty if you want a stable release.
-set(ASTALI_VERSION_PRERELEASE "alpha.1")
+set(ASTALI_VERSION_PRERELEASE "alpha.1" CACHE STRING "alpha.1")
 
 # === Options ===
 option(ASTALI_BUILD_TESTS "Build Astali test suite" ${PROJECT_IS_TOP_LEVEL})
