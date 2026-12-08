@@ -3,20 +3,25 @@
 cmake_minimum_required(VERSION 3.25)
 
 project(Astali
-  VERSION 1.0.0
-  DESCRIPTION "Astali App, but rewritten in C++ with no AI"
+  VERSION 2.0.0
+  DESCRIPTION "Astali Desktop App, v2. Upgraded and enhanced version from v1.x"
   LANGUAGES CXX
 )
+
+# Note: Change this to be empty if you want a stable release.
+set(ASTALI_VERSION_PRERELEASE "alpha.1")
 
 # === Options ===
 option(ASTALI_BUILD_TESTS "Build Astali test suite" ${PROJECT_IS_TOP_LEVEL})
 option(ASTALI_WARNINGS_AS_ERRORS "Compiler warnings are treated as errors" OFF)
+
 # ===============
 
 # === Language ===
 set(ASTALI_CXX_STANDARD 23 CACHE STRING "C++ standard used to build Astali")
 set_property(CACHE ASTALI_CXX_STANDARD PROPERTY STRINGS 23 26)
 set(CMAKE_CXX_EXTENSIONS OFF)
+
 # ================
 
 # === Directories ===
@@ -25,6 +30,7 @@ set(ASTALI_TESTS_REL_FOLDER tests)
 set(ASTALI_THIRD_PARTY_REL_FOLDER third-party)
 set(ASTALI_BIN_ABS_FOLDER ${PROJECT_SOURCE_DIR}/bin)
 set(ASTALI_LIB_ABS_FOLDER ${PROJECT_SOURCE_DIR}/lib)
+
 # ===================
 
 # === Output configuration ===
@@ -40,11 +46,13 @@ if(PROJECT_IS_TOP_LEVEL)
   set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${ASTALI_LIB_ABS_FOLDER}/$<CONFIG>")
   set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${ASTALI_LIB_ABS_FOLDER}/$<CONFIG>")
 endif()
+
 # ============================
 
 # === Warnings ===
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(AstaliWarnings)
+
 # ================
 
 # Third party and core dependencies
