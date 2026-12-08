@@ -1,4 +1,5 @@
 # Copyright (c) 2026 Andrea Ballestrazzi
+# SPDX-License-Identifier: MIT
 
 include(FetchContent)
 
@@ -16,5 +17,7 @@ set(TCA_ENGINE_BUILD_EXAMPLES OFF)
 set(TCA_ENGINE_BUILD_TESTING_SUPPORT ${ASTALI_BUILD_TESTS})
 set(TCA_ENGINE_BUILD_WEB_MODULE OFF)
 set(TCA_ENGINE_BUILD_SETTINGS_MODULE OFF)
+set(TCA_ENGINE_BIN_DIR ${ASTALI_BIN_ABS_FOLDER}/$<CONFIG>)
+set(TCA_ENGINE_LIB_DIR ${ASTALI_LIB_ABS_FOLDER}/$<CONFIG>)
 
 FetchContent_MakeAvailable(tca-engine)

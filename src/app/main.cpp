@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 // Engine
+#include <iostream>
 #include <memory>
 #include <rendering/colors.hpp>
 #include <rendering/theming/theme-factories.hpp>
@@ -18,14 +19,20 @@ int common_main() noexcept {
     namespace theming = tca::engine::theming;
     namespace rendering = tca::engine::rendering;
 
-    // Let's create an engine app instance with the main Astali color theme.
-    auto applicationInstance = ea::application_factory::create_minimal_graphics_application();
-    applicationInstance->set_app_name("Astali cpp");
-    applicationInstance->set_company_name("WinterWind33");
-    applicationInstance->set_theme(theming::theme_from_accent_color(rendering::rgb(139, 124, 246)));
-    applicationInstance->set_logic(std::make_unique<ea::application_logic_base>());
+    try {
+        // Let's create an engine app instance with the main Astali color theme.
+        auto applicationInstance = ea::application_factory::create_minimal_graphics_application();
+        applicationInstance->set_app_name("Astali cpp");
+        applicationInstance->set_company_name("WinterWind33");
+        applicationInstance->set_theme(
+            theming::theme_from_accent_color(rendering::rgb(139, 124, 246)));
+        applicationInstance->set_logic(std::make_unique<ea::application_logic_base>());
 
-    applicationInstance->run();
+        applicationInstance->run();
+    } catch (const std::exception& exc) {
+        std::cerr << "[FATAL] Exception thrown: " << exc.what() << '\n';
+        return 1;
+    }
 
     return 0;
 }
@@ -39,6 +46,8 @@ int APIENTRY WinMain([[maybe_unused]] const HINSTANCE inst, const HINSTANCE,
 }
 #else  // _WIN32
 int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
+    // TODO: Add support for Linux and macOs windowing system.
+    // Windows-only for now.
     return astali::common_main();
 }
 #endif // _WIN32
