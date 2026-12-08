@@ -24,6 +24,9 @@ jobs:
       matrix:
         build-type: [Debug, Release]
         compiler: [msvc, clang-cl, gcc, clang, apple-clang]
+        # macOS runners are scarce and jobs sit in the queue, so only build Release there.
+        exclude:
+          - { compiler: apple-clang, build-type: Debug }
         # Each entry below adds runner details to every job with that compiler.
         # Linux is pinned (not ubuntu-latest) so the toolchain doesn't change under us.
         # clang-cl ships with Visual Studio on the runner; -T ClangCL selects it.
