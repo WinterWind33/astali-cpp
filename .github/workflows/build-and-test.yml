@@ -112,6 +112,18 @@ jobs:
         shell: bash
         run: cmake --build "${BUILD_DIR}" --config ${{ matrix.build-type }} --parallel
 
+      # -C picks the configuration on multi-config generators (Visual Studio) and is
+      # harmless on single-config ones. --no-tests=error fails the job if test
+      # discovery finds nothing, instead of passing silently with an empty suite.
+      - name: Test
+        shell: bash
+        run: >
+          ctest --test-dir "${BUILD_DIR}"
+          -C ${{ matrix.build-type }}
+          --output-on-failure
+          --no-tests=error
+          --parallel
+
   # macOS runners are scarce and jobs sit in the queue, so only build there on main,
   # and only in Release.
   build-and-test-macos:
