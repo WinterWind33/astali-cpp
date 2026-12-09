@@ -2,6 +2,10 @@
 # SPDX-License-Identifier: MIT
 cmake_minimum_required(VERSION 3.25)
 
+if(NOT DEFINED ASTALI_BUILD_TESTS OR ASTALI_BUILD_TESTS)
+  list(APPEND VCPKG_MANIFEST_FEATURES "tests")
+endif()
+
 project(Astali
   VERSION 2.0.0
   DESCRIPTION "Astali Desktop App, v2. Upgraded and enhanced version from v1.x"
@@ -23,7 +27,7 @@ set_property(CACHE ASTALI_CXX_STANDARD PROPERTY STRINGS 23 26)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # ================
-if(${ASTALI_BUILD_TESTS})
+if(ASTALI_BUILD_TESTS)
   find_package(Catch2 3.16.1 CONFIG REQUIRED)
 
   enable_testing()

@@ -9,5 +9,5 @@
     "editor.suggest.insertMode": "replace",
     "editor.defaultFormatter": "xaver.clang-format"
   },
-  "testMate.cpp.test.executables": "bin/**/*-tests.exe"
+  "testMate.cpp.test.executables": "bin/**/*-tests{,.exe}"
 }

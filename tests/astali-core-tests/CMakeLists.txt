@@ -1,7 +1,6 @@
 # Copyright (c) 2026 Andrea Ballestrazzi
 # SPDX-License-Identifier: MIT
 
-include(CTest)
 include(Catch)
 
 set(ASTALI_CORE_TESTS_TARGET astali-core-tests)
@@ -19,5 +18,5 @@ target_link_libraries(${ASTALI_CORE_TESTS_TARGET}
 )
 
 catch_discover_tests(${ASTALI_CORE_TESTS_TARGET}
-  WORKING_DIRECTORY $<TARGET_FILE_DIR:astali-core-tests>
+  WORKING_DIRECTORY $<TARGET_FILE_DIR:${ASTALI_CORE_TESTS_TARGET}>
 )
