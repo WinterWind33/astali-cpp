@@ -23,6 +23,11 @@ set_property(CACHE ASTALI_CXX_STANDARD PROPERTY STRINGS 23 26)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # ================
+if(${ASTALI_BUILD_TESTS})
+  find_package(Catch2 3.16.1 CONFIG REQUIRED)
+
+  enable_testing()
+endif()
 
 # === Directories ===
 set(ASTALI_SRC_REL_FOLDER src)
