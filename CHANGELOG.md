@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Tests** Catch2 wired in Astali
 - Minimal desktop application built on [tca-engine](https://github.com/WinterWind33/tca-engine), with the Astali accent color theme.
 - Application version generated from the CMake project version, with support for pre-release identifiers. Pre-release builds show the version in the window title.
 - vcpkg manifest for third-party dependencies.

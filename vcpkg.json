@@ -1,9 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
-  "builtin-baseline": "f781d9387e4684783e69e136e2e124ff4660bffc",
+  "builtin-baseline": "59fc41ecce266ae2960895ed1bd2239bf2ffbba1",
   "dependencies": [
     "ms-gsl",
-    "catch2",
     {
       "name": "wil",
       "version>=": "1.0.260126.7",
@@ -28,5 +27,16 @@
     }
   ],
   "name": "astali",
-  "version-semver": "2.0.0-alpha.1"
+  "version-semver": "2.0.0-alpha.1",
+  "features": {
+    "tests": {
+      "description": "Build the Astali test suite",
+      "dependencies": [
+        {
+          "name": "catch2",
+          "version>=": "3.16.1"
+        }
+      ]
+    }
+  }
 }
