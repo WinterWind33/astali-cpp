@@ -51,6 +51,7 @@ In VS Code, [C++ TestMate](https://marketplace.visualstudio.com/items?itemName=m
 | `tests/` | Catch2 test suites, one per library |
 | `third-party/` | Dependencies fetched with CMake FetchContent (tca-engine) |
 | `cmake/` | CMake helper modules (warnings) |
+| `docs/` | Design documentation (see [docs/README.md](docs/README.md)) |
 
 ## CI
 
