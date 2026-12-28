@@ -2,8 +2,8 @@
 
 The board file shared by every board kind, and in full the two kinds built from columns: kanban
 boards and view boards. Plan, notes and glossary boards reuse the common part (§1) and are
-described in other-boards.md. Project files and the vault layout are in [vault.md](vault.md). How
-the files are written is in [serialization.md](serialization.md).
+described in [other-boards.md](other-boards.md). Project files and the vault layout are in
+[vault.md](vault.md). How the files are written is in [serialization.md](serialization.md).
 
 Sources: Astali 1.x, `src/lib/types.ts`, `src/lib/vault.ts`, `src/lib/labelColumns.ts`,
 `src/lib/tags.ts`, `src/lib/links.ts`, `src/lib/taskRefs.ts`, `src/lib/viewBoards.ts`,
@@ -36,9 +36,9 @@ Fields of one kind only:
 | --- | --- | --- |
 | `doneColumn`, `autoArchive`, `autoDone`, `archive` | kanban | §4 |
 | `viewRules`, `viewSort`, `viewFirstMatch` | view | §6 |
-| `plan` | plan | other-boards.md |
-| `notes`, `noteLimit` | notes | other-boards.md |
-| `terms` | glossary | other-boards.md |
+| `plan` | plan | [other-boards.md](other-boards.md) §2 |
+| `notes`, `noteLimit` | notes | [other-boards.md](other-boards.md) §3 |
+| `terms` | glossary | [other-boards.md](other-boards.md) §4 |
 
 A `kind` this version does not know is read as a kanban board by 1.x (it falls through to the
 kanban branch of `normalizeBoardBody`). 2.x should instead keep such a board untouched and
