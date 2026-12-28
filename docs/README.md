@@ -7,4 +7,6 @@ vault. These documents specify that format: what is on disk, and how Astali writ
 
 | Document | Contents |
 | --- | --- |
+| [Vault layout and `project.json`](vault-format/vault.md) | Folder layout, vault detection, `.astali/vault.json`, `AGENTS.md`, the project file (board order, groups, archive), colors, tags, repairs on load, invariants |
+| [Board files: kanban and view boards](vault-format/kanban.md) | Fields every board has, columns and their sources (label, tags, query), the done column, the task archive, tasks, multi-links, links between tasks, view boards, repairs on load, invariants |
 | [Serialization rules](vault-format/serialization.md) | Who writes each file in 1.x, key order, text format, optional fields, IDs, timestamps, file names, atomic writes, and what the round-trip test checks |
