@@ -72,7 +72,8 @@ i.e. no spaces after `:` or `,`), sorted keys, `\n` after each line.
 
 ## 4. Optional fields: omitted vs `null`
 
-**2.x leaves an empty optional field out. It never writes `null`**.
+**2.x leaves an empty optional field out, instead of writing `null`** (D-12), except for the nested
+fields below (D-13).
 
 1.x's UI writes these fields as `null` when they're empty (`src/lib/types.ts`):
 
@@ -80,11 +81,20 @@ i.e. no spaces after `:` or `,`), sorted keys, `\n` after each line.
 | --- | --- |
 | Board | `archivedAt` (undo of an archive leaves `null` behind) |
 | Column | `wipLimit`, `source` |
-| Column source (label) | `deletedAt` |
 | Task | `dueDate`, `issue`, `mergeRequest`, `milestone`, `epic`, `color` |
+| Decision | `replacedBy` |
+
+**Exception: nested fields are always written, as `null` when empty** (D-13):
+
+| Entity | Field |
+| --- | --- |
+| Column source (label) | `deletedAt` |
 | Plan item / question | `decision` |
 | Note | `color` |
-| Decision | `replacedBy` |
+
+1.x's history compares the values holding these fields whole, and there a missing field is not equal
+to `null`. Leaving them out would add noise to its entries and make its undo report false conflicts
+([history.md](history.md) §4.1).
 
 Reading:
 
@@ -143,8 +153,9 @@ not react to 2.x's temporaries, and a temporary left behind by a crash is recogn
 The file is opened in **binary** mode. In text mode, Windows would turn every `\n` into `\r\n`
 (§3).
 
-`history.jsonl` is appended in place. When it is trimmed or merged it is rewritten with the
-same atomic procedure.
+`history.jsonl` is appended in place. When it is trimmed or purged it is rewritten with the same
+atomic procedure. Merging an entry into the last one is done in place too: the last line is
+truncated and the merged one appended ([history.md](history.md) §5).
 
 ## 9. What the round-trip test checks
 
@@ -152,11 +163,12 @@ Because of §2 and §4, "byte-identical" means byte-identical to the **canonical
 original, not to the original bytes:
 
 ```text
-canonical(file) = dump_2x(drop_known_nulls(parse(file)))   // §4 nulls dropped, sorted keys, §3 text rules
+canonical(file) = dump_2x(normalize_nulls(parse(file)))   // §4 null rules, sorted keys, §3 text rules
 assert written_bytes == canonical(original_bytes)
 ```
 
-`drop_known_nulls` removes only the `null` fields listed in §4. It is written in the test,
+`normalize_nulls` removes the `null` fields in the first table of §4, and adds the ones in the
+exception table as `null` where they are missing. Nothing else. It is written in the test,
 independently of the loader, so the test does not just repeat the code it checks.
 
 - An original that differs from its canonical form **only in key order, or in `null` vs a

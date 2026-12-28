@@ -1,8 +1,9 @@
 # Vault layout and `project.json`
 
 What a vault folder holds, how Astali recognises one, and the project file. Board files are in
-[kanban.md](kanban.md). How the files are written (key order, formatting, IDs, timestamps,
-atomic writes) is in [serialization.md](serialization.md).
+[kanban.md](kanban.md) and [other-boards.md](other-boards.md), which also covers decisions and
+templates; the change history is in [history.md](history.md). How the files are written (key order,
+formatting, IDs, timestamps, atomic writes) is in [serialization.md](serialization.md).
 
 Sources: Astali 1.x, `src/lib/vault.ts`, `src/lib/types.ts`, `src/lib/store.ts`,
 `src/lib/tags.ts`, `src/lib/util.ts`, `src/lib/color.ts`, `src/lib/decisions.ts`,
