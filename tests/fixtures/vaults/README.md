@@ -3,8 +3,9 @@
 Small vaults for the `astali-core` tests. The format is described in
 [docs/vault-format](../../../docs/vault-format/vault.md).
 
-They were made with the published Astali 1.x app's MCP server, so their bytes are what the real app
-writes. None is a copy of a real vault. Don't edit or reformat them by hand, except for the damage
+They were made with the published Astali 1.x app, so their bytes are what it really writes: mostly
+with its MCP server, and with its UI for what the server can't make (the view board and the template
+in `full/`). None is a copy of a real vault. Don't edit or reformat them by hand, except for the damage
 listed under `broken/`. `.gitattributes` turns line ending conversion off for this folder.
 
 Tests must copy a vault to a temporary folder before writing to it.
@@ -23,8 +24,10 @@ Tests must copy a vault to a temporary folder before writing to it.
 | Board `Old board` | archived board |
 | Board `Example plan` | every item state, nested items, a step without items, open and answered questions, decision references |
 | Board `Post-its` | a note with every field and negative `x`, a note without a color |
+| Board `Test view only board` | view board with two query columns, one label rule each. **Made in the UI**: keys in insertion order |
 | Glossary | a term with every field, a term with only a name |
 | Decisions | D-1 replaced by D-2 |
+| `.astali/templates/` | `Main` saved as a template with its tasks. **Made in the UI**: keys in insertion order |
 | `archived-project/` | archived project |
 
 The label column needed one `sync_issues`. The `.cache/` folder it leaves is git-ignored, and tests

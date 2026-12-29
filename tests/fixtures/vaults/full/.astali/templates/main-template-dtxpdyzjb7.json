@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "dtxpdyzjb7",
+  "name": "Main-template",
+  "board": {
+    "description": "",
+    "columns": [
+      {
+        "color": "slate",
+        "id": "sqxsegud09",
+        "name": "To Do",
+        "source": null,
+        "taskIds": [
+          "b0nwxzor82"
+        ],
+        "wipLimit": null
+      },
+      {
+        "color": "blue",
+        "id": "4miid5i1px",
+        "name": "Doing",
+        "source": null,
+        "taskIds": [
+          "t3v6t428g0"
+        ],
+        "wipLimit": 3
+      },
+      {
+        "color": "emerald",
+        "id": "kf983fgy55",
+        "name": "Done",
+        "source": null,
+        "taskIds": [
+          "39px0tx2rc"
+        ],
+        "wipLimit": null
+      },
+      {
+        "color": "#d73a4a",
+        "id": "q7mvy91e57",
+        "name": "bug",
+        "source": {
+          "deletedAt": null,
+          "kind": "label",
+          "labelId": 13058538517,
+          "name": "bug",
+          "repo": "WinterWind33/astali-cpp",
+          "showClosed": true
+        },
+        "taskIds": [],
+        "wipLimit": null
+      },
+      {
+        "color": "pink",
+        "id": "onxo80gzof",
+        "name": "Core work",
+        "source": {
+          "kind": "tags",
+          "match": "any",
+          "tags": [
+            "core",
+            "Città"
+          ]
+        },
+        "taskIds": [],
+        "wipLimit": null
+      }
+    ],
+    "tasks": {
+      "39px0tx2rc": {
+        "checklist": [],
+        "createdAt": "2026-12-29T11:32:15.489Z",
+        "description": "",
+        "dueDate": null,
+        "id": "39px0tx2rc",
+        "issue": null,
+        "labels": [],
+        "priority": "medium",
+        "title": "Finished task",
+        "updatedAt": "2026-12-29T11:32:15.489Z"
+      },
+      "b0nwxzor82": {
+        "checklist": [
+          {
+            "done": false,
+            "id": "nnsp4ox9gy",
+            "text": "First item"
+          },
+          {
+            "done": false,
+            "id": "lrvpjdm63c",
+            "text": "Second item"
+          }
+        ],
+        "createdAt": "2026-12-29T11:32:15.432Z",
+        "description": "Markdown with **bold**, `code` and a tab:\there.\n\n- è é ü\n- a/slash and C:\\path",
+        "dueDate": null,
+        "id": "b0nwxzor82",
+        "issue": null,
+        "labels": [
+          "core",
+          "Città"
+        ],
+        "priority": "urgent",
+        "title": "Task with every field — \"quotes\", \\backslash, 漢字 🚀",
+        "updatedAt": "2026-12-29T11:32:35.755Z",
+        "color": "#ffcc00"
+      },
+      "t3v6t428g0": {
+        "checklist": [],
+        "createdAt": "2026-12-29T11:32:15.465Z",
+        "description": "",
+        "dueDate": null,
+        "id": "t3v6t428g0",
+        "issue": null,
+        "labels": [
+          "core"
+        ],
+        "priority": "low",
+        "title": "Blocked task",
+        "updatedAt": "2026-12-29T11:32:15.465Z"
+      }
+    },
+    "doneColumn": "kf983fgy55"
+  },
+  "createdAt": "2026-12-29T11:49:40.003Z",
+  "updatedAt": "2026-12-29T11:49:40.003Z"
+}

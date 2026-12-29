@@ -1,0 +1,116 @@
+{
+  "id": "f88albr62h",
+  "name": "Test view only board",
+  "kind": "view",
+  "viewRules": {
+    "repos": [],
+    "type": "issues",
+    "state": "open",
+    "githubLabels": {
+      "names": [],
+      "match": "any",
+      "exclude": []
+    },
+    "gitlabLabels": {
+      "names": [],
+      "match": "any",
+      "exclude": []
+    },
+    "milestone": {
+      "mode": "any",
+      "names": []
+    },
+    "epic": {
+      "mode": "any",
+      "names": []
+    },
+    "assignees": [],
+    "authors": []
+  },
+  "columns": [
+    {
+      "id": "vsnm84uc5f",
+      "name": "documentation",
+      "color": "#0075ca",
+      "wipLimit": null,
+      "taskIds": [],
+      "source": {
+        "kind": "query",
+        "rules": {
+          "repos": [
+            "WinterWind33/astali-cpp"
+          ],
+          "type": "both",
+          "state": "all",
+          "githubLabels": {
+            "names": [
+              "documentation"
+            ],
+            "match": "any",
+            "exclude": []
+          },
+          "gitlabLabels": {
+            "names": [],
+            "match": "any",
+            "exclude": []
+          },
+          "milestone": {
+            "mode": "any",
+            "names": []
+          },
+          "epic": {
+            "mode": "any",
+            "names": []
+          },
+          "assignees": [],
+          "authors": []
+        }
+      }
+    },
+    {
+      "id": "8byymya2xk",
+      "name": "duplicate",
+      "color": "#cfd3d7",
+      "wipLimit": null,
+      "taskIds": [],
+      "source": {
+        "kind": "query",
+        "rules": {
+          "repos": [
+            "WinterWind33/astali-cpp"
+          ],
+          "type": "both",
+          "state": "all",
+          "githubLabels": {
+            "names": [
+              "duplicate"
+            ],
+            "match": "any",
+            "exclude": []
+          },
+          "gitlabLabels": {
+            "names": [],
+            "match": "any",
+            "exclude": []
+          },
+          "milestone": {
+            "mode": "any",
+            "names": []
+          },
+          "epic": {
+            "mode": "any",
+            "names": []
+          },
+          "assignees": [],
+          "authors": []
+        }
+      }
+    }
+  ],
+  "tasks": {},
+  "schemaVersion": 1,
+  "description": "",
+  "viewSort": "updated",
+  "createdAt": "2026-12-29T11:49:11.480Z",
+  "updatedAt": "2026-12-29T11:49:19.947Z"
+}
