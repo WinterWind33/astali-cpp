@@ -92,7 +92,7 @@ Nearest wins; never above the repository root.
 | `repos` | RepoRef[] | always | Linked repositories, in the order the user added them |
 | `tagColors` | object | always | Tag (lowercase, trimmed) → Color. `{}` when none |
 | `decisionCharLimit` | integer | always | 50–5000, default 500 |
-| `glossaryCharLimit` | integer | always | 50–5000, default 300 |
+| `glossaryCharLimit` | integer | not by MCP `create_project` | 50–5000, default 300 when missing (§4) |
 | `boardOrder` | id[] | always | §3.2 |
 | `boardGroups` | BoardGroup[] | only when non-empty | §3.3 |
 | `archivedAt` | timestamp | only while archived | §3.4 |
@@ -180,6 +180,10 @@ versions see the same project:
 A repair is in memory only. 1.x writes the file when something changes, not because it was
 repaired on load, and 2.x must not either: opening a vault must not touch it.
 
+A missing `glossaryCharLimit` is normal, not damage: projects made by 1.x's MCP server don't have it
+until the limit is set. 2.x uses 300 for it, and leaves it out when it saves the project, until the
+user sets a limit.
+
 Projects are listed most recently updated first (`updatedAt`, descending).
 
 ## 5. Colors
@@ -232,7 +236,7 @@ repairs on load where 1.x does (§4, kanban.md §7) and otherwise reports a diag
 4. `boardOrder` holds each active, non-glossary board once, and nothing else (§3.2).
 5. A board is in at most one `boardGroups` entry.
 6. A project has at most one glossary board.
-7. `decisionCharLimit` and `glossaryCharLimit` are integers in 50–5000.
+7. `decisionCharLimit` and, when present, `glossaryCharLimit` are integers in 50–5000.
 8. Every Color is a preset key or a lowercase `#rrggbb`.
 9. `archivedAt`, when present, is a timestamp.
 10. `.cache/` is never written except by the issue sync.
