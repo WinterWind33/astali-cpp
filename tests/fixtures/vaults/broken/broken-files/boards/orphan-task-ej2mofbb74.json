@@ -1,0 +1,49 @@
+{
+  "columns": [
+    {
+      "color": "slate",
+      "id": "ur2w82c6ze",
+      "name": "To Do",
+      "source": null,
+      "taskIds": [],
+      "wipLimit": null
+    },
+    {
+      "color": "blue",
+      "id": "ziifqvar1m",
+      "name": "Doing",
+      "source": null,
+      "taskIds": [],
+      "wipLimit": null
+    },
+    {
+      "color": "emerald",
+      "id": "fttj53vlpm",
+      "name": "Done",
+      "source": null,
+      "taskIds": [],
+      "wipLimit": null
+    }
+  ],
+  "createdAt": "2026-12-29T11:32:49.416Z",
+  "description": "",
+  "doneColumn": "fttj53vlpm",
+  "id": "ej2mofbb74",
+  "name": "Orphan task",
+  "schemaVersion": 1,
+  "tasks": {
+    "zvyxnrcorp": {
+      "checklist": [],
+      "createdAt": "2026-12-29T11:32:49.440Z",
+      "description": "",
+      "dueDate": null,
+      "id": "zvyxnrcorp",
+      "issue": null,
+      "labels": [],
+      "priority": "none",
+      "title": "Task in no column",
+      "updatedAt": "2026-12-29T11:32:49.440Z"
+    }
+  },
+  "updatedAt": "2026-12-29T11:32:49.440Z"
+}

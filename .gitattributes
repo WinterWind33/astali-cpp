@@ -150,3 +150,6 @@
 *.pssc     text eol=crlf
 *.psrc     text eol=crlf
 *.cdxml    text eol=crlf
+
+# Fixture vaults stay exactly as the app wrote them: never convert their line endings
+tests/fixtures/vaults/** -text

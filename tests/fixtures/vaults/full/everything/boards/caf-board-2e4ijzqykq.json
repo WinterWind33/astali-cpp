@@ -1,0 +1,45 @@
+{
+  "autoArchive": true,
+  "autoDone": true,
+  "columns": [
+    {
+      "color": "slate",
+      "id": "shdb5z9i33",
+      "name": "Queue",
+      "source": null,
+      "taskIds": [
+        "gm17qxcjde"
+      ],
+      "wipLimit": null
+    },
+    {
+      "color": "slate",
+      "id": "q8w6qyenxm",
+      "name": "Shipped",
+      "source": null,
+      "taskIds": [],
+      "wipLimit": null
+    }
+  ],
+  "createdAt": "2026-12-29T11:32:15.541Z",
+  "description": "Second kanban board: slug with an accent, auto-archiving done column, sidebar group",
+  "doneColumn": "q8w6qyenxm",
+  "id": "2e4ijzqykq",
+  "name": "Café board",
+  "schemaVersion": 1,
+  "tasks": {
+    "gm17qxcjde": {
+      "checklist": [],
+      "createdAt": "2026-12-29T11:32:35.693Z",
+      "description": "",
+      "dueDate": null,
+      "id": "gm17qxcjde",
+      "issue": null,
+      "labels": [],
+      "priority": "high",
+      "title": "Task on another board",
+      "updatedAt": "2026-12-29T11:32:35.693Z"
+    }
+  },
+  "updatedAt": "2026-12-29T11:32:35.969Z"
+}

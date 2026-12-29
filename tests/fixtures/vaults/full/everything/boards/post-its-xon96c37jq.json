@@ -1,0 +1,46 @@
+{
+  "columns": [],
+  "createdAt": "2026-12-29T11:32:15.585Z",
+  "description": "",
+  "doneColumn": "oblzaknn5u",
+  "id": "xon96c37jq",
+  "kind": "notes",
+  "name": "Post-its",
+  "noteLimit": 500,
+  "notes": [
+    {
+      "color": "lime",
+      "createdAt": "2026-12-29T11:32:36.006Z",
+      "description": "With *everything* set",
+      "id": "p24rwj646x",
+      "issues": [
+        {
+          "number": 1,
+          "repo": "WinterWind33/astali-cpp"
+        }
+      ],
+      "tags": [
+        "core"
+      ],
+      "title": "Colored note",
+      "updatedAt": "2026-12-29T11:32:36.006Z",
+      "x": -120,
+      "y": 40
+    },
+    {
+      "color": null,
+      "createdAt": "2026-12-29T11:32:36.042Z",
+      "description": "",
+      "id": "y2ackiup2f",
+      "issues": [],
+      "tags": [],
+      "title": "Note without a color",
+      "updatedAt": "2026-12-29T11:32:36.042Z",
+      "x": 40,
+      "y": 264
+    }
+  ],
+  "schemaVersion": 1,
+  "tasks": {},
+  "updatedAt": "2026-12-29T11:32:36.042Z"
+}
