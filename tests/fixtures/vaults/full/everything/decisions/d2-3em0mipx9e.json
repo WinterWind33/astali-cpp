@@ -1,0 +1,24 @@
+{
+  "about": [
+    "astali::core",
+    "src/astali-core/"
+  ],
+  "createdAt": "2026-12-29T11:32:36.075Z",
+  "id": "3em0mipx9e",
+  "issues": [
+    {
+      "number": 1,
+      "repo": "WinterWind33/astali-cpp"
+    }
+  ],
+  "number": 2,
+  "rejected": "Insertion order: the writers would disagree.",
+  "replacedBy": null,
+  "schemaVersion": 1,
+  "tags": [
+    "core"
+  ],
+  "title": "Sort keys by bytes",
+  "updatedAt": "2026-12-29T11:32:36.075Z",
+  "why": "Same order as the 1.x Rust writer."
+}

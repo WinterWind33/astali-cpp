@@ -1,0 +1,34 @@
+{
+  "columns": [],
+  "createdAt": "2026-12-29T11:32:15.686Z",
+  "description": "",
+  "doneColumn": "g0jaoegb2w",
+  "id": "qxkn6nlhu9",
+  "kind": "glossary",
+  "name": "Glossary",
+  "schemaVersion": 1,
+  "tasks": {},
+  "terms": [
+    {
+      "createdAt": "2026-12-29T11:32:15.688Z",
+      "definition": "A folder holding `.astali/vault.json`.",
+      "id": "lgy34dghb1",
+      "source": "docs/vault-format/vault.md",
+      "tags": [
+        "core"
+      ],
+      "term": "Vault",
+      "updatedAt": "2026-12-29T11:32:15.688Z"
+    },
+    {
+      "createdAt": "2026-12-29T11:32:15.717Z",
+      "definition": "",
+      "id": "jqcmi3odd6",
+      "source": "",
+      "tags": [],
+      "term": "Città",
+      "updatedAt": "2026-12-29T11:32:15.717Z"
+    }
+  ],
+  "updatedAt": "2026-12-29T11:32:15.717Z"
+}

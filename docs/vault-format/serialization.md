@@ -157,24 +157,28 @@ The file is opened in **binary** mode. In text mode, Windows would turn every `\
 atomic procedure. Merging an entry into the last one is done in place too: the last line is
 truncated and the merged one appended ([history.md](history.md) §5).
 
-## 9. What the round-trip test checks
+## 9. What the tests check
 
-Because of §2 and §4, "byte-identical" means byte-identical to the **canonical form** of the
-original, not to the original bytes:
+Data and formatting are tested apart (D-14): the data on every file, the formatting once, on the
+one function that writes JSON.
+
+**Round-trip, on every JSON file of the `minimal` and `full` fixture vaults.** Load the vault, write
+every file back, and compare the parsed values:
 
 ```text
-canonical(file) = dump_2x(normalize_nulls(parse(file)))   // §4 null rules, sorted keys, §3 text rules
-assert written_bytes == canonical(original_bytes)
+normalize_nulls(parse(written)) == normalize_nulls(parse(original))
 ```
 
 `normalize_nulls` removes the `null` fields in the first table of §4, and adds the ones in the
 exception table as `null` where they are missing. Nothing else. It is written in the test,
 independently of the loader, so the test does not just repeat the code it checks.
 
-- An original that differs from its canonical form **only in key order, or in `null` vs a
-  missing field for the fields in §4**, passes.
-- Any other difference fails: a lost or added field, a dropped unknown field (or its `null`),
-  indentation, escaping, the trailing newline, line endings.
-- Fixtures made through 1.x's MCP server already have sorted keys, but they can still hold
-  `null` fields (e.g. `"source": null` on columns). Run them through `canonical` like any
-  other file.
+- Key order, and `null` vs a missing field for the fields in §4, never fail a file.
+- Any other difference fails: a lost, added or changed value, a dropped unknown field (or its
+  `null`), a different array order. The test reports the file and the JSON pointers that differ
+  (`nlohmann::json::diff`).
+- nlohmann compares `1` and `1.0` as equal, so the test also checks that integers stay integers.
+
+**Formatting, in unit tests of `write_json`.** Sorted keys (§2), and the text rules of §3: indent,
+raw UTF-8, escapes, `\n` line endings, one newline at the end. For this to cover every file, all the
+vault's `.json` files must be written through `write_json`.

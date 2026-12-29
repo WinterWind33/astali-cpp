@@ -1,0 +1,14 @@
+{
+  "about": [],
+  "createdAt": "2026-12-29T11:32:15.621Z",
+  "id": "g32ywbh0nx",
+  "issues": [],
+  "number": 1,
+  "rejected": "",
+  "replacedBy": 2,
+  "schemaVersion": 1,
+  "tags": [],
+  "title": "Sort keys by insertion",
+  "updatedAt": "2026-12-29T11:32:36.117Z",
+  "why": "Replaced by the next decision."
+}

@@ -1,0 +1,17 @@
+{
+  "boardOrder": [
+    "z44m6z89wh",
+    "5a91vnpiqh",
+    "ej2mofbb74"
+  ],
+  "color": "violet",
+  "createdAt": "2026-12-29T11:32:49.209Z",
+  "decisionCharLimit": 500,
+  "description": "Readable project: Main is intact, other files in it are broken",
+  "id": "lrewwut70a",
+  "name": "Broken files",
+  "repos": [],
+  "schemaVersion": 1,
+  "tagColors": {},
+  "updatedAt": "2026-12-29T11:32:49.418Z"
+}

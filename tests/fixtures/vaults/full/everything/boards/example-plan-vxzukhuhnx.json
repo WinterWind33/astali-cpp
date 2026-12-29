@@ -1,0 +1,103 @@
+{
+  "columns": [],
+  "createdAt": "2026-12-29T11:32:15.651Z",
+  "description": "",
+  "doneColumn": "9kcear5rtp",
+  "id": "vxzukhuhnx",
+  "kind": "plan",
+  "name": "Example plan",
+  "plan": {
+    "goal": "What the plan is for: every item state and nesting.",
+    "issues": [
+      {
+        "number": 1,
+        "repo": "WinterWind33/astali-cpp"
+      }
+    ],
+    "notes": "Known limits go here.",
+    "questions": [
+      {
+        "answer": "",
+        "decision": null,
+        "id": "m2pnxozkyl",
+        "resolved": false,
+        "text": "Is this question open?"
+      },
+      {
+        "answer": "Yes, by D-2.",
+        "decision": 2,
+        "id": "utugcbr8q6",
+        "resolved": true,
+        "text": "Is this one answered?"
+      }
+    ],
+    "steps": [
+      {
+        "id": "2ql0mq3h92",
+        "items": [
+          {
+            "children": [],
+            "decision": 2,
+            "id": "5jip63oj47",
+            "reason": "",
+            "state": "done",
+            "text": "Done item"
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "decision": null,
+                "id": "bnxrdr5mnq",
+                "reason": "",
+                "state": "done",
+                "text": "Done child"
+              },
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "decision": null,
+                    "id": "oyg9hnat8g",
+                    "reason": "",
+                    "state": "todo",
+                    "text": "Grandchild"
+                  }
+                ],
+                "decision": null,
+                "id": "azl78zkkty",
+                "reason": "",
+                "state": "todo",
+                "text": "Open child"
+              }
+            ],
+            "decision": null,
+            "id": "39wckw7i7x",
+            "reason": "",
+            "state": "todo",
+            "text": "Parent item"
+          },
+          {
+            "children": [],
+            "decision": null,
+            "id": "tohl9ycsnp",
+            "reason": "not needed any more",
+            "state": "skipped",
+            "text": "Skipped item"
+          }
+        ],
+        "notes": "Notes of the first step.",
+        "title": "First step"
+      },
+      {
+        "id": "c8uf2ox8a7",
+        "items": [],
+        "notes": "Only notes here.",
+        "title": "Step without items"
+      }
+    ]
+  },
+  "schemaVersion": 1,
+  "tasks": {},
+  "updatedAt": "2026-12-29T11:32:36.268Z"
+}

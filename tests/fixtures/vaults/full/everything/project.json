@@ -1,0 +1,42 @@
+{
+  "boardGroups": [
+    {
+      "boardIds": [
+        "2e4ijzqykq"
+      ],
+      "id": "hrtxre1ce0",
+      "name": "Grouped boards"
+    }
+  ],
+  "boardOrder": [
+    "e4cgf64745",
+    "2e4ijzqykq",
+    "xon96c37jq",
+    "vxzukhuhnx",
+    "f88albr62h"
+  ],
+  "color": "#1e90ff",
+  "createdAt": "2026-12-29T11:31:55.136Z",
+  "decisionCharLimit": 800,
+  "description": "One of each thing a project can hold. Non-ASCII on purpose: è, ü, 漢字, 🚀",
+  "glossaryCharLimit": 400,
+  "id": "4mzqv9o1q4",
+  "name": "Everything",
+  "repos": [
+    {
+      "owner": "WinterWind33",
+      "repo": "astali-cpp"
+    },
+    {
+      "owner": "example-group/sub",
+      "provider": "gitlab",
+      "repo": "example"
+    }
+  ],
+  "schemaVersion": 1,
+  "tagColors": {
+    "città": "#ff8800",
+    "core": "blue"
+  },
+  "updatedAt": "2026-12-29T11:49:11.504Z"
+}

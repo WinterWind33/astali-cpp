@@ -1,0 +1,36 @@
+{
+  "columns": [
+    {
+      "color": "slate",
+      "id": "3jd6c7n8jx",
+      "name": "To Do",
+      "source": null,
+      "taskIds": [],
+      "wipLimit": null
+    },
+    {
+      "color": "blue",
+      "id": "oansfy76zy",
+      "name": "Doing",
+      "source": null,
+      "taskIds": [],
+      "wipLimit": null
+    },
+    {
+      "color": "emerald",
+      "id": "rgrtifh27c",
+      "name": "Done",
+      "source": null,
+      "taskIds": [],
+      "wipLimit": null
+    }
+  ],
+  "createdAt": "2026-12-29T11:31:55.186Z",
+  "description": "",
+  "doneColumn": "rgrtifh27c",
+  "id": "zkybp4zpij",
+  "name": "Main",
+  "schemaVersion": 1,
+  "tasks": {},
+  "updatedAt": "2026-12-29T11:31:55.186Z"
+}
